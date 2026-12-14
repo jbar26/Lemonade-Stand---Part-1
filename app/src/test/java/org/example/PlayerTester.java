@@ -12,19 +12,19 @@ class PlayerTester
     public void testPurchaseIngredientsNeg1lemons0sugar()
     {
         assertEquals(100, player.getBalance());
-        assertEquals(false, player.purchaseIngredients(-1, 0));
+        assertEquals(false, player.purchaseIngredients(-1, 0, 0));
         assertEquals(100, player.getBalance());  // still 100
     }
     @Test
     public void testPurchaseIngredients0lemonsNeg1sugar()
     {
-        assertEquals(false, player.purchaseIngredients(0, -1));
+        assertEquals(false, player.purchaseIngredients(0, -1, 0));
         assertEquals(100, player.getBalance());  // still 100
     }
     @Test
     public void testPurchaseIngredients0lemons0sugar()
     {
-        assertEquals(true, player.purchaseIngredients(0, 0));
+        assertEquals(true, player.purchaseIngredients(0, 0, 0));
         assertEquals(0, player.getNumLemons());
         assertEquals(0, player.getNumSugar());
         assertEquals(100, player.getBalance());  // still 100
@@ -32,7 +32,7 @@ class PlayerTester
     @Test
     public void testPurchaseIngredients1lemons0sugar()
     {
-        assertEquals(true, player.purchaseIngredients(1, 0));
+        assertEquals(true, player.purchaseIngredients(1, 0, 0));
         assertEquals(1, player.getNumLemons());
         assertEquals(0, player.getNumSugar());
         assertEquals(99, player.getBalance());
@@ -40,7 +40,7 @@ class PlayerTester
     @Test
     public void testPurchaseIngredients0lemons1sugar()
     {
-        assertEquals(true, player.purchaseIngredients(0, 1));
+        assertEquals(true, player.purchaseIngredients(0, 1, 0));
         assertEquals(0, player.getNumLemons());
         assertEquals(1, player.getNumSugar());
         assertEquals(99.5, player.getBalance(), 0.01);
@@ -48,7 +48,7 @@ class PlayerTester
     @Test
     public void testPurchaseIngredients1lemons1sugar()
     {
-        assertEquals(true, player.purchaseIngredients(1, 1));
+        assertEquals(true, player.purchaseIngredients(1, 1, 0));
         assertEquals(1, player.getNumLemons());
         assertEquals(1, player.getNumSugar());
         assertEquals(98.5, player.getBalance(), 0.01);
@@ -56,7 +56,7 @@ class PlayerTester
     @Test
     public void testPurchaseIngredients2lemons2sugar()
     {
-        assertEquals(true, player.purchaseIngredients(2, 2));
+        assertEquals(true, player.purchaseIngredients(2, 2, 0));
         assertEquals(2, player.getNumLemons());
         assertEquals(2, player.getNumSugar());
         assertEquals(97, player.getBalance(), 0.01);
@@ -64,7 +64,7 @@ class PlayerTester
     @Test
     public void testPurchaseIngredients19lemons25sugar()
     {
-        assertEquals(true, player.purchaseIngredients(19, 25));
+        assertEquals(true, player.purchaseIngredients(19, 25, 0));
         assertEquals(19, player.getNumLemons());
         assertEquals(25, player.getNumSugar());
         assertEquals(68.5, player.getBalance(), 0.01);
@@ -72,7 +72,7 @@ class PlayerTester
     @Test
     public void testPurchaseIngredients100lemons0sugar()
     {
-        assertEquals(true, player.purchaseIngredients(100, 0));
+        assertEquals(true, player.purchaseIngredients(100, 0, 0));
         assertEquals(100, player.getNumLemons());
         assertEquals(0, player.getNumSugar());
         assertEquals(0, player.getBalance(), 0.01);
@@ -80,13 +80,13 @@ class PlayerTester
     @Test
     public void testPurchaseIngredients101lemons0sugar()
     {
-        assertEquals(false, player.purchaseIngredients(101, 0));
+        assertEquals(false, player.purchaseIngredients(101, 0, 0));
         assertEquals(100, player.getBalance());
     }
     @Test
     public void testPurchaseIngredients0lemons200sugar()
     {
-        assertEquals(true, player.purchaseIngredients(0, 200));
+        assertEquals(true, player.purchaseIngredients(0, 200, 0));
         assertEquals(0, player.getNumLemons());
         assertEquals(200, player.getNumSugar());
         assertEquals(0, player.getBalance(), 0.01);
@@ -94,7 +94,7 @@ class PlayerTester
     @Test
     public void testPurchaseIngredients0lemons201sugar()
     {
-        assertEquals(false, player.purchaseIngredients(0, 201));
+        assertEquals(false, player.purchaseIngredients(0, 201, 0));
         assertEquals(100, player.getBalance());
     }
 
@@ -249,7 +249,7 @@ class PlayerTester
     @Test
     public void testMakePitchers1()
     {
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         assertEquals(true,player.makePitchers(1));
         assertEquals(1, player.getNumPitchers());
@@ -260,7 +260,7 @@ class PlayerTester
     @Test
     public void testMakePitchers4()
     {
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         assertEquals(true,player.makePitchers(4));  // returns false - no money
         assertEquals(4, player.getNumPitchers());
@@ -270,7 +270,7 @@ class PlayerTester
     @Test
     public void testMakePitchers5()
     {
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         assertEquals(true,player.makePitchers(5));
         assertEquals(5, player.getNumPitchers());
@@ -280,7 +280,7 @@ class PlayerTester
     @Test
     public void testMakePitchers6NotEnoughIngredients()
     {
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         assertEquals(false,player.makePitchers(6));
         assertEquals(0, player.getNumPitchers());
@@ -290,7 +290,7 @@ class PlayerTester
     @Test
     public void testMakePitchers5NotEnoughLemons()
     {
-        player.purchaseIngredients(8, 10);
+        player.purchaseIngredients(8, 10, 0);
         player.tweakRecipe(2, 2, 2);
         assertEquals(false,player.makePitchers(5));
         assertEquals(0, player.getNumPitchers());
@@ -300,7 +300,7 @@ class PlayerTester
     @Test
     public void testMakePitchers5NotEnoughSugar()
     {
-        player.purchaseIngredients(10, 8);
+        player.purchaseIngredients(10, 8, 0);
         player.tweakRecipe(2, 2, 2);
         assertEquals(false,player.makePitchers(5));
         assertEquals(0, player.getNumPitchers());
@@ -318,14 +318,14 @@ class PlayerTester
     @Test
     public void testGetInventory1lemons1sugar()
     {
-        player.purchaseIngredients(1, 1);
+        player.purchaseIngredients(1, 1, 0);
         String expected = "Lemons: 1\nSugar (Cups): 1\nWater (Cups): Infinity\nCurrent Pitchers: 0\nCash: $98.50";
         assertEquals(expected, player.getInventory());
     }
     @Test
     public void testGetInventory10lemons9sugar()
     {
-        player.purchaseIngredients(10, 9);
+        player.purchaseIngredients(10, 9, 0);
         String expected = "Lemons: 10\nSugar (Cups): 9\nWater (Cups): Infinity\nCurrent Pitchers: 0\nCash: $85.50";
         assertEquals(expected, player.getInventory());
     }
@@ -339,7 +339,7 @@ class PlayerTester
     @Test
     public void testSellLemonade1customers()
     {
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         assertEquals(true, player.sellLemonade(1));
@@ -347,7 +347,7 @@ class PlayerTester
     @Test
     public void testSellLemonade40customers()
     {
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         assertEquals(true, player.sellLemonade(40));
@@ -355,7 +355,7 @@ class PlayerTester
     @Test
     public void testSellLemonade45customers()
     {
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         assertEquals(true, player.sellLemonade(45));
@@ -367,7 +367,7 @@ class PlayerTester
     public void testGetLeftovers0Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "5 pitchers and 0 cups of lemonade.";
@@ -377,7 +377,7 @@ class PlayerTester
     public void testGetLeftovers1Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "4 pitchers and 7 cups of lemonade.";
@@ -387,7 +387,7 @@ class PlayerTester
     public void testGetLeftovers2Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "4 pitchers and 6 cups of lemonade.";
@@ -397,7 +397,7 @@ class PlayerTester
     public void testGetLeftovers7Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "4 pitchers and 1 cups of lemonade.";
@@ -407,7 +407,7 @@ class PlayerTester
     public void testGetLeftovers8Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "4 pitchers and 0 cups of lemonade.";
@@ -417,7 +417,7 @@ class PlayerTester
     public void testGetLeftovers9Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "3 pitchers and 7 cups of lemonade.";
@@ -427,7 +427,7 @@ class PlayerTester
     public void testGetLeftovers39Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "0 pitchers and 1 cups of lemonade.";
@@ -437,7 +437,7 @@ class PlayerTester
     public void testGetLeftovers40Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "0 pitchers and 0 cups of lemonade.";
@@ -447,7 +447,7 @@ class PlayerTester
     public void testGetLeftovers41Customers()
     {
         //numPitchersLeftover + " pitchers and " + numCupsLeftover + " cups of lemonade."
-        player.purchaseIngredients(10, 10);
+        player.purchaseIngredients(10, 10, 0);
         player.tweakRecipe(2, 2, 2);
         player.makePitchers(5);
         String expected = "0 pitchers and 0 cups of lemonade.";
@@ -593,6 +593,75 @@ class PlayerTester
         player.setPricePerCup((0.01));
         assertEquals(0.01, player.getPricePerCup());
         assertEquals(.998, player.getMultiplierForPrice(), 0.0001);
+    }
+
+    @Test
+    public void testShopUpgradeOnlyOneUpgrade()
+    {
+        assertFalse(player.getIsShopUpdated());
+        assertEquals(1, player.getMultiplierForShopUpgrade());
+        assertTrue(player.upgradeShop());
+        assertTrue(player.getIsShopUpdated());
+        assertEquals(50, player.getBalance(), 0.001);
+        assertEquals(1.5, player.getMultiplierForShopUpgrade());
+        assertFalse(player.upgradeShop());
+        assertTrue(player.getIsShopUpdated());
+    }
+    @Test
+    public void testShopUpgradeNotEnoughFunds()
+    {
+        player.purchaseIngredients(70, 10, 0);  //sets balance to below the $50 needed
+        assertFalse(player.upgradeShop());
+    }
+
+
+    // COOKIE tests
+    @Test
+    public void testPurchase10Cookies()
+    {
+        player.purchaseIngredients(0, 0, 10);
+        assertEquals(10, player.getNumCookies() );
+        assertEquals(90, player.getBalance());
+    }
+    @Test
+    public void testPurchase0Cookies()
+    {
+        player.purchaseIngredients(0, 0, 0);
+        assertEquals(0, player.getNumCookies() );
+        assertEquals(100, player.getBalance());
+    }
+    @Test
+    public void testPurchase99Cookies()
+    {
+        player.purchaseIngredients(0, 0, 99);
+        assertEquals(99, player.getNumCookies() );
+        assertEquals(1, player.getBalance());
+
+    }
+    @Test
+    public void testPurchase100Cookies()
+    {
+        assertTrue(player.purchaseIngredients(0, 0, 100));
+        assertEquals(100, player.getNumCookies() );
+        assertEquals(0, player.getBalance());
+    }
+    @Test
+    public void testPurchase101Cookies()
+    {
+        assertFalse(player.purchaseIngredients(0, 0, 101));
+        assertEquals(0, player.getNumCookies() );
+        assertEquals(100, player.getBalance());
+    }
+    @Test
+    public void testPurchase10CookiesSell10Cookies()
+    {
+        assertTrue(player.purchaseIngredients(0, 0, 10));
+        assertEquals(10, player.getNumCookies());
+        assertEquals(90, player.getBalance());
+        player.setPricePerCookie(2.50);  // profit of 1.50
+        player.sellCookies(1000000);  // chances are cookies sell out.
+        assertEquals(0, player.getNumCookies());
+        assertEquals(105, player.getBalance());
     }
 
 
