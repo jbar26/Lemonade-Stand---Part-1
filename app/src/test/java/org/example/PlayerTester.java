@@ -312,21 +312,21 @@ class PlayerTester
     @Test
     public void testGetInventory0lemons0sugar()
     {
-        String expected = "Lemons: 0\nSugar (Cups): 0\nWater (Cups): Infinity\nCurrent Pitchers: 0\nCash: $100.00";
+        String expected = "Lemons: 0\nSugar (Cups): 0\nWater (Cups): Infinity\nCurrent Pitchers: 0\nCookies: 0\nCash: $100.00";
         assertEquals(expected, player.getInventory());
     }
     @Test
     public void testGetInventory1lemons1sugar()
     {
         player.purchaseIngredients(1, 1, 0);
-        String expected = "Lemons: 1\nSugar (Cups): 1\nWater (Cups): Infinity\nCurrent Pitchers: 0\nCash: $98.50";
+        String expected = "Lemons: 1\nSugar (Cups): 1\nWater (Cups): Infinity\nCurrent Pitchers: 0\nCookies: 0\nCash: $98.50";
         assertEquals(expected, player.getInventory());
     }
     @Test
     public void testGetInventory10lemons9sugar()
     {
         player.purchaseIngredients(10, 9, 0);
-        String expected = "Lemons: 10\nSugar (Cups): 9\nWater (Cups): Infinity\nCurrent Pitchers: 0\nCash: $85.50";
+        String expected = "Lemons: 10\nSugar (Cups): 9\nWater (Cups): Infinity\nCurrent Pitchers: 0\nCookies: 0\nCash: $85.50";
         assertEquals(expected, player.getInventory());
     }
 
@@ -664,6 +664,105 @@ class PlayerTester
         assertEquals(105, player.getBalance());
     }
 
-
-
+    @Test
+    public void testBuyRaccoonDefenseNoFunds()
+    {
+        assertEquals(100, player.getBalance(), 0.001);
+        player.purchaseIngredients(80, 0, 0);
+        assertEquals(20, player.getBalance(), 0.001);
+        player.buyRaccoonDefense();
+        assertEquals(20, player.getBalance(), 0.001);
+        assertEquals(false, player.getRaccoonDefense());
+    }
+    @Test
+    public void testBuyRaccoonDefenseHas30()
+    {
+        assertEquals(100, player.getBalance(), 0.001);
+        player.purchaseIngredients(70, 0, 0);
+        assertEquals(30, player.getBalance(), 0.001);
+        player.buyRaccoonDefense();
+        assertEquals(0, player.getBalance(), 0.001);
+        assertEquals(true, player.getRaccoonDefense());
+    }
+    @Test
+    public void testBuyRaccoonDefenseNotTwice()
+    {
+        assertEquals(100, player.getBalance(), 0.001);
+        assertEquals(100, player.getBalance(), 0.001);
+        player.buyRaccoonDefense();
+        assertEquals(70, player.getBalance(), 0.001);
+        assertEquals(true, player.getRaccoonDefense());
+        player.buyRaccoonDefense();
+        assertEquals(70, player.getBalance(), 0.001);
+        assertEquals(true, player.getRaccoonDefense());
+    }
+    @Test
+    public void testRaccoonAttackNoInventory()
+    {
+        assertEquals(0, player.getNumLemons());
+        assertEquals(0, player.getNumSugar());
+        player.raccoonAttack();
+        assertEquals(0, player.getNumLemons());
+        assertEquals(0, player.getNumSugar());
+    }
+    @Test
+    public void testRaccoonAttack20Lemons()
+    {
+        player.purchaseIngredients(20, 0, 0);
+        assertEquals(20, player.getNumLemons());
+        assertEquals(0, player.getNumSugar());
+        assertEquals(0, player.getNumCookies());
+        player.raccoonAttack();
+        assertEquals(10, player.getNumLemons());
+        assertEquals(0, player.getNumSugar());
+        assertEquals(0, player.getNumCookies());
+    }
+    @Test
+    public void testRaccoonAttack21Lemons()
+    {
+        player.purchaseIngredients(21, 0, 0);
+        assertEquals(21, player.getNumLemons());
+        assertEquals(0, player.getNumSugar());
+        assertEquals(0, player.getNumCookies());
+        player.raccoonAttack();
+        assertEquals(10, player.getNumLemons());
+        assertEquals(0, player.getNumSugar());
+        assertEquals(0, player.getNumCookies());
+    }
+    @Test
+    public void testRaccoonAttack20Sugar()
+    {
+        player.purchaseIngredients(0, 20, 0);
+        assertEquals(0, player.getNumLemons());
+        assertEquals(20, player.getNumSugar());
+        assertEquals(0, player.getNumCookies());
+        player.raccoonAttack();
+        assertEquals(0, player.getNumLemons());
+        assertEquals(10, player.getNumSugar());
+        assertEquals(0, player.getNumCookies());
+    }
+    @Test
+    public void testRaccoonAttack21Sugar()
+    {
+        player.purchaseIngredients(0, 21, 0);
+        assertEquals(0, player.getNumLemons());
+        assertEquals(21, player.getNumSugar());
+        assertEquals(0, player.getNumCookies());
+        player.raccoonAttack();
+        assertEquals(0, player.getNumLemons());
+        assertEquals(10, player.getNumSugar());
+        assertEquals(0, player.getNumCookies());
+    }
+    @Test
+    public void testRaccoonAttackLemonsSugarCookies()
+    {
+        player.purchaseIngredients(21, 20, 10);
+        assertEquals(21, player.getNumLemons());
+        assertEquals(20, player.getNumSugar());
+        assertEquals(10, player.getNumCookies());
+        player.raccoonAttack();
+        assertEquals(10, player.getNumLemons());
+        assertEquals(10, player.getNumSugar());
+        assertEquals(10, player.getNumCookies());
+    }
 }
